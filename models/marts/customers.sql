@@ -46,7 +46,9 @@ joined as (
         case
             when customer_orders_summary.is_repeat_buyer then 'returning'
             else 'new'
-        end as customer_type
+        end as customer_type,
+
+        datediff(day, customer_orders_summary.last_ordered_at, current_date()) as days_since_last_order
 
     from customers
 
