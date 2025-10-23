@@ -8,7 +8,7 @@ default:
       password: "{{ env_var('SNOWFLAKE_PASSWORD') | as_text }}"
       role: RECCE
       database: RECCE
-      schema: GITLAB_JAFFLE_SHOP_DEV
+      schema: "{{ env_var('SNOWFLAKE_SCHEMA', 'GITLAB_JAFFLE_SHOP_DEV') | as_text }}"
       warehouse: LOAD_WH
       threads: 4
     prod:
