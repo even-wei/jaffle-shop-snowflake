@@ -10,6 +10,7 @@ variables:
 .dbt_base:
   image: python:${PYTHON_VERSION}-slim
   before_script:
+    - apt-get update && apt-get install -y --no-install-recommends git
     - python --version
     - pip install --upgrade pip
     - pip install -r requirements.txt
