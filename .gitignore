@@ -2,6 +2,7 @@
 venv
 .env
 env
+.envrc
 
 target/
 dbt_packages/
