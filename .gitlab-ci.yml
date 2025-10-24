@@ -1,5 +1,5 @@
 include:
-  - component: gitlab.com/recce/recce-cloud-cicd-component/recce-cloud@0.1
+  - component: gitlab.com/recce/recce-cloud-cicd-component/recce-cloud@0.2
     inputs:
       api_host: "https://staging.cloud.datarecce.io"
       web_host: "https://staging.cloud.datarecce.io"
@@ -7,6 +7,22 @@ include:
 stages:
   - mr_build
   - prod_build
+
+# Create two separate jobs using the component as a base template
+recce-cloud-upload-mr:
+  extends: recce-cloud-upload
+  stage: mr_build
+  needs: mr_build
+
+recce-cloud-upload-prod:
+  extends: recce-cloud-upload
+  stage: prod_build
+  needs: prod_build
+
+# Disable the default component job
+recce-cloud-upload:
+  rules:
+    - when: never
 
 variables:
   DBT_PROFILES_DIR: "$CI_PROJECT_DIR"
@@ -28,7 +44,7 @@ variables:
       - dbt_packages/
 
 # MR build - runs on merge requests only
-ci:
+mr_build:
   extends: .dbt_base
   stage: mr_build
   script:
@@ -50,7 +66,7 @@ ci:
     action: prepare
 
 # Production build - runs weekly on schedule
-prod_build_prod:
+prod_build:
   extends: .dbt_base
   stage: prod_build
   script:
