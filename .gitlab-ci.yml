@@ -3,26 +3,35 @@ include:
     inputs:
       api_host: "https://staging.cloud.datarecce.io"
       web_host: "https://staging.cloud.datarecce.io"
+      stage: upload
 
 stages:
-  - mr_build
-  - prod_build
-
-# Create two separate jobs using the component as a base template
-recce-cloud-upload-mr:
-  extends: recce-cloud-upload
-  stage: mr_build
-  needs: [mr_build]
-
-recce-cloud-upload-prod:
-  extends: recce-cloud-upload
-  stage: prod_build
-  needs: [prod_build]
+  - build
+  - upload
 
 # Disable the default component job
 recce-cloud-upload:
   rules:
     - when: never
+
+# MR-specific Recce upload
+recce-cloud-upload-mr:
+  extends: recce-cloud-upload
+  needs:
+    - job: mr_build
+      artifacts: true
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+
+# Production Recce upload
+recce-cloud-upload-prod:
+  extends: recce-cloud-upload
+  needs:
+    - job: prod_build
+      artifacts: true
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+    - if: $CI_PIPELINE_SOURCE == "web"
 
 variables:
   DBT_PROFILES_DIR: "$CI_PROJECT_DIR"
@@ -46,7 +55,7 @@ variables:
 # MR build - runs on merge requests only
 mr_build:
   extends: .dbt_base
-  stage: mr_build
+  stage: build
   script:
     - echo "Running dbt CI pipeline for MR-${CI_MERGE_REQUEST_IID}..."
     - export SNOWFLAKE_SCHEMA="MR_${CI_MERGE_REQUEST_IID}"
@@ -68,7 +77,7 @@ mr_build:
 # Production build - runs weekly on schedule
 prod_build:
   extends: .dbt_base
-  stage: prod_build
+  stage: build
   script:
     - echo "prod_building to production environment..."
     - dbt deps
