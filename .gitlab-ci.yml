@@ -12,12 +12,12 @@ stages:
 recce-cloud-upload-mr:
   extends: recce-cloud-upload
   stage: mr_build
-  needs: mr_build
+  needs: [mr_build]
 
 recce-cloud-upload-prod:
   extends: recce-cloud-upload
   stage: prod_build
-  needs: prod_build
+  needs: [prod_build]
 
 # Disable the default component job
 recce-cloud-upload:
