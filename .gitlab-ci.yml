@@ -1,5 +1,5 @@
 include:
-  - component: gitlab.com/recce/recce-cloud-cicd-component/recce-cloud@0.3
+  - component: gitlab.com/recce/recce-cloud-cicd-component/recce-cloud@0.4
     inputs:
       api_host: "https://staging.cloud.datarecce.io"
       web_host: "https://staging.cloud.datarecce.io"
