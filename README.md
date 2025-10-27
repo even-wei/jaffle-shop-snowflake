@@ -6,9 +6,12 @@ To run dbt, configure
 
 - `SNOWFLAKE_ACCOUNT`
 - `SNOWFLAKE_USER`
-- `SNOWFLAKE_PASSWORD`
+- `SNOWFLAKE_PEM_FILEPATH`
+- `SNOWFLAKE_PEM_PASSPHRASE`
 
-Check out 1Password `Snowflake (Recce)`
+Check out 1Password `Snowflake (Recce)` and `rsa_key_snowflake_recce`
+
+1. in `rsa_key_snowflake_recce`, scroll to the bottom and download and add `rsa_key_snowflake_recce.p8` to the repository
 
 ## Overview
 

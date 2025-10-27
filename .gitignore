@@ -3,6 +3,11 @@ venv
 .env
 env
 .envrc
+.env*
+
+#PEM file
+rsa_key_snowflake_recce.p8
+
 
 target/
 dbt_packages/
