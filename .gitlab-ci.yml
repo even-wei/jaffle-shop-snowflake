@@ -46,6 +46,7 @@ variables:
     - pip install --upgrade pip
     - pip install -r requirements.txt
     - dbt --version
+    - dbt deps
   cache:
     key: "${CI_COMMIT_REF_SLUG}-dbt"
     paths:
@@ -59,8 +60,7 @@ mr_build:
   script:
     - echo "Running dbt CI pipeline for MR-${CI_MERGE_REQUEST_IID}..."
     - export SNOWFLAKE_SCHEMA="MR_${CI_MERGE_REQUEST_IID}"
-    - dbt deps
-    - dbt seed --target dev
+    - dbt seed --target dev --full-refresh --vars '{"load_source_data":true}'
     - dbt build --target dev
     - dbt docs generate --target dev
   artifacts:
@@ -80,8 +80,7 @@ prod_build:
   stage: build
   script:
     - echo "prod_building to production environment..."
-    - dbt deps
-    - dbt seed --target prod
+    - dbt seed --target prod --full-refresh --vars '{"load_source_data":true}'
     - dbt build --target prod
     - dbt docs generate --target prod
   artifacts:
