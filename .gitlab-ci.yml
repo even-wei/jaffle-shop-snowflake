@@ -1,5 +1,5 @@
 include:
-  - component: gitlab.com/recce/recce-cloud-cicd-component/recce-cloud@1.1.0
+  - component: gitlab.com/recce/recce-cloud-cicd-component/recce-cloud@1.1.1
     inputs:
       stage: upload
 
