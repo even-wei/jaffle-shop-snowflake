@@ -10,6 +10,7 @@ rsa_key_snowflake_recce.p8
 
 
 target/
+target-base/
 dbt_packages/
 logs/
 
