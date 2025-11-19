@@ -29,6 +29,8 @@ models:
         data_tests:
           - accepted_values:
               values: ["new", "returning"]
+      - name: days_since_last_order
+        description: The number of days between the customer's last order and today. Useful for identifying inactive customers or segmenting by recency.
 
 semantic_models:
   - name: customers
